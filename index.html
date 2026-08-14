@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>For Alliyah ❤️</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            overflow: hidden;
+            font-family: Georgia, serif;
+            background:
+                radial-gradient(circle at 50% 0%, #4b1d58, #16091d 65%, #08040d);
+            color: white;
+        }
+
+        /* STARS */
+
+        #stars {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+        }
+
+        .star {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 2s infinite alternate;
+        }
+
+        @keyframes twinkle {
+            from {
+                opacity: 0.2;
+                transform: scale(1);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1.7);
+            }
+        }
+
+        /* MAIN */
+
+        .container {
+            position: relative;
+            z-index: 2;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .screen {
+            width: 100%;
+            max-width: 650px;
+            animation: fadeIn 1.2s ease;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .tiny {
+            color: #eab7d2;
+            font-family: Arial, sans-serif;
+            font-size: 13px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-bottom: 18px;
+        }
+
+        h1 {
+            font-size: clamp(45px, 10vw, 85px);
+            margin-bottom: 15px;
+            text-shadow:
+                0 0 15px rgba(255, 170, 220, 0.5),
+                0 0 40px rgba(255, 100, 190, 0.2);
+        }
+
+        .subtitle {
+            color: #ddd;
+            font-family: Arial, sans-serif;
+            font-size: 17px;
+            line-height: 1.8;
+        }
+
+        /* BUTTON */
+
+        .start-button {
+            margin-top: 35px;
+            padding: 15px 30px;
+            border: 1px solid rgba(255,255,255,0.3);
+            border-radius: 40px;
+            background: rgba(255,255,255,0.08);
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .start-button:hover {
+            background: rgba(255,255,255,0.18);
+            transform: scale(1.05);
+        }
+
+        /* ENVELOPE */
+
+        .envelope-wrapper {
+            margin-top: 40px;
+        }
+
+        .envelope {
+            width: 200px;
+            height: 130px;
+            margin: auto;
+            position: relative;
+            cursor: pointer;
+            transition: 0.5s;
+        }
+
+        .envelope:hover {
+            transform: scale(1.08);
+        }
+
+        .envelope-body {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 92px;
+            background: #d54a7e;
+            border-radius: 5px;
+        }
+
+        .flap {
+            position: absolute;
+            top: 0;
+            width: 0;
+            height: 0;
+            border-left: 100px solid transparent;
+            border-right: 100px solid transparent;
+            border-top: 72px solid #ed79a5;
+            z-index: 2;
+        }
+
+        .seal {
+            position: absolute;
+            z-index: 3;
+            left: 80px;
+            top: 50px;
+            font-size: 38px;
+        }
+
+        .click-text {
+            margin-top: 18px;
+            color: #edbfd5;
+            font-family: Arial, sans-serif;
+        }
+
+        /* LETTER */
+
+        .letter-box {
+            background: rgba(255,255,255,0.97);
+            color: #3b2731;
+            border-radius: 24px;
+            padding: 40px 30px;
+            box-shadow: 0 0 70px rgba(255,120,190,0.3);
+        }
+
+        .letter-box h2 {
+            color: #c52e69;
+            font-size: 32px;
+            margin-bottom: 22px;
+        }
+
+        .letter-box p {
+            font-family: Arial, sans-serif;
+            line-height: 1.8;
+            margin-bottom: 18px;
+        }
+
+        .signature {
+            margin-top: 25px;
+            color: #9d315d;
+            font-style: italic;
+            font-size: 19px;
+        }
+
+        .question {
+            margin: 28px 0;
+            font-size: 25px;
+            font-weight: bold;
+            color: #a3265b;
+        }
+
+        /* BUTTONS */
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        button {
+            border: none;
+            padding: 14px 26px;
+            border-radius: 30px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .yes {
+            background: #d73576;
+            color: white;
+        }
+
+        .yes:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 25px rgba(215,53,118,0.3);
+        }
+
+        .time {
+            background: #eeeeee;
+            color: #555;
+        }
+
+        .time:hover {
+            transform: scale(1.05);
+        }
+
+        #message {
+            margin-top: 20px;
+            color: #c52e69;
+            font-weight: bold;
+            font-family: Arial, sans-serif;
+        }
+
+        /* YES SCREEN */
+
+        .heart {
+            font-size: 90px;
+            animation: heartbeat 1s infinite;
+        }
+
+        .yes-screen h2 {
+            font-size: 45px;
+            margin: 20px 0;
+        }
+
+        .yes-screen p {
+            font-family: Arial, sans-serif;
+            color: #eee;
+            font-size: 18px;
+            line-height: 1.8;
+        }
+
+        /* FALLING HEARTS */
+
+        .falling {
+            position: fixed;
+            top: -40px;
+            z-index: 10;
+            pointer-events: none;
+            animation: fall 5s linear forwards;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(110vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        @keyframes heartbeat {
+            50% {
+                transform: scale(1.2);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <div id="stars"></div>
+
+    <div class="container">
+
+        <!-- SCREEN 1 -->
+
+        <div class="screen" id="intro">
+
+            <div class="tiny">
+                A little something from Jaris
+            </div>
+
+            <h1>For Alliyah ❤️</h1>
+
+            <p class="subtitle">
+                I made this little corner of the internet
+                <br>
+                for someone who became special to me.
+            </p>
+
+            <button
+                class="start-button"
+                onclick="showEnvelope()"
+            >
+                I made this for you ✨
+            </button>
+
+        </div>
+
+
+        <!-- SCREEN 2 -->
+
+        <div class="screen hidden" id="envelopeScreen">
+
+            <div class="tiny">
+                Just for you, Alliyah
+            </div>
+
+            <h1>There's a letter for you.</h1>
+
+            <p class="subtitle">
+                No pressure.
+                <br>
+                Open it whenever you're ready.
+            </p>
+
+            <div class="envelope-wrapper">
+
+                <div
+                    class="envelope"
+                    onclick="openLetter()"
+                >
+
+                    <div class="flap"></div>
+
+                    <div class="envelope-body"></div>
+
+                    <div class="seal">
+                        ❤️
+                    </div>
+
+                </div>
+
+                <div class="click-text">
+                    Click the envelope
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- SCREEN 3 -->
+
+        <div class="screen hidden" id="letterScreen">
+
+            <div class="letter-box">
+
+                <h2>Dear Alliyah, ❤️</h2>
+
+                <p>
+                    I honestly didn't know how to say this,
+                    so I decided to make you something instead.
+                </p>
+
+                <p>
+                    I enjoy talking to you, spending time with you,
+                    and getting to know you. Somewhere along the way,
+                    you became someone I genuinely wanted to know
+                    more about.
+                </p>
+
+                <p>
+                    I don't want to rush you or make you feel
+                    pressured. I just want to be honest with you
+                    about what I feel.
+                </p>
+
+                <p>
+                    So I have one simple question...
+                </p>
+
+                <div class="question">
+                    Alliyah, would you allow me<br>
+                    to court you? ❤️
+                </div>
+
+                <div class="buttons">
+
+                    <!-- YES -->
+
+                    <form
+                        action="https://formspree.io/f/xljrlwno"
+                        method="POST"
+                        onsubmit="yesClicked()"
+                    >
+
+                        <input
+                            type="hidden"
+                            name="answer"
+                            value="YES ❤️ - Alliyah allows Jaris to court her."
+                        >
+
+                        <input
+                            type="hidden"
+                            name="from"
+                            value="Alliyah"
+                        >
+
+                        <input
+                            type="hidden"
+                            name="message"
+                            value="Alliyah answered YES to Jaris."
+                        >
+
+                        <button
+                            class="yes"
+                            type="submit"
+                        >
+                            Yes ❤️
+                        </button>
+
+                    </form>
+
+
+                    <!-- NEED TIME -->
+
+                    <form
+                        action="https://formspree.io/f/xljrlwno"
+                        method="POST"
+                        onsubmit="timeClicked()"
+                    >
+
+                        <input
+                            type="hidden"
+                            name="answer"
+                            value="I NEED MORE TIME ⏳ - Alliyah needs more time."
+                        >
+
+                        <input
+                            type="hidden"
+                            name="from"
+                            value="Alliyah"
+                        >
+
+                        <input
+                            type="hidden"
+                            name="message"
+                            value="Alliyah needs more time to decide."
+                        >
+
+                        <button
+                            class="time"
+                            type="submit"
+                        >
+                            I need more time ⏳
+                        </button>
+
+                    </form>
+
+                </div>
+
+                <div id="message"></div>
+
+                <div class="signature">
+                    — Jaris
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- YES SCREEN -->
+
+        <div
+            class="screen yes-screen hidden"
+            id="yesScreen"
+        >
+
+            <div class="heart">
+                ❤️
+            </div>
+
+            <h2>Thank you, Alliyah.</h2>
+
+            <p>
+                You have no idea how happy that makes me.
+                <br><br>
+                I won't take this chance for granted.
+                <br>
+                Let's take things slowly,
+                honestly, and sincerely.
+                <br><br>
+                — Jaris ❤️
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <script>
+
+        /* STARS */
+
+        const stars = document.getElementById("stars");
+
+        for (let i = 0; i < 130; i++) {
+
+            const star = document.createElement("div");
+
+            star.className = "star";
+
+            star.style.left =
+                Math.random() * 100 + "%";
+
+            star.style.top =
+                Math.random() * 100 + "%";
+
+            star.style.animationDelay =
+                Math.random() * 3 + "s";
+
+            stars.appendChild(star);
+        }
+
+
+        /* SCREEN 1 → SCREEN 2 */
+
+        function showEnvelope() {
+
+            document.getElementById("intro")
+                .classList.add("hidden");
+
+            document.getElementById("envelopeScreen")
+                .classList.remove("hidden");
+
+        }
+
+
+        /* OPEN LETTER */
+
+        function openLetter() {
+
+            document.getElementById("envelopeScreen")
+                .classList.add("hidden");
+
+            document.getElementById("letterScreen")
+                .classList.remove("hidden");
+
+        }
+
+
+        /* YES */
+
+        function yesClicked() {
+
+            createHearts();
+
+            /*
+             The form will continue to Formspree
+             and record the answer.
+            */
+
+        }
+
+
+        /* NEED MORE TIME */
+
+        function timeClicked() {
+
+            document.getElementById("message").innerHTML =
+                "That's completely okay, Alliyah. Take all the time you need. ❤️";
+
+        }
+
+
+        /* FALLING HEARTS */
+
+        function createHearts() {
+
+            for (let i = 0; i < 60; i++) {
+
+                const heart =
+                    document.createElement("div");
+
+                heart.className = "falling";
+
+                const symbols = [
+                    "❤️",
+                    "💕",
+                    "💗",
+                    "💖",
+                    "✨"
+                ];
+
+                heart.innerHTML =
+                    symbols[
+                        Math.floor(
+                            Math.random() * symbols.length
+                        )
+                    ];
+
+                heart.style.left =
+                    Math.random() * 100 + "vw";
+
+                heart.style.fontSize =
+                    15 + Math.random() * 30 + "px";
+
+                heart.style.animationDuration =
+                    3 + Math.random() * 4 + "s";
+
+                document.body.appendChild(heart);
+
+                setTimeout(() => {
+                    heart.remove();
+                }, 7000);
+
+            }
+
+        }
+
+    </script>
+
+</body>
+</html>
